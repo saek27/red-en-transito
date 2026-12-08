@@ -1,4 +1,4 @@
-// Talleres interactivos. El probador interpreta texto local y nunca lo ejecuta.
+// Talleres interactivos de Packet Tracer. No envían tráfico.
 (() => {
 const D=TRAZA,E=D.E,H=E.esc;
 function wild(root){
@@ -13,9 +13,5 @@ function order(root,changed){
  root.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+(+b.dataset.d);[rules[i],rules[j]]=[rules[j],rules[i]];paint(j);changed(rules)});if(focus!==undefined)root.querySelectorAll('.sequence div')[focus].querySelector('button:not(:disabled)').focus()}
  paint()
 }
-function probe(root){
- root.innerHTML='<h2>Probador de ACL IPv4 extendida</h2><p class="micro">Una regla por línea. Admite ip, tcp, udp o icmp, host, any, wildcards y eq con puerto numérico. No envía tráfico.</p><label>Reglas<textarea rows="5">'+H(D.rules.corp.join('\n'))+'</textarea></label><div class="flex"><label>Origen <input size="13" value="'+D.sites.corp[1]+'"></label><label>Destino <input size="13" value="'+D.dst.inside[1]+'"></label><label>Protocolo <select><option>tcp</option><option>udp</option><option>icmp</option></select></label><label>Puerto <input type="number" min="0" max="65535" value="80"></label><button>Evaluar</button></div><p role="status"></p>';
- const inp=root.querySelectorAll('input'),out=root.querySelector('[role=status]');function run(){try{const port=Number(inp[2].value);if(!inp[2].value||!Number.isInteger(port)||port<0||port>65535)throw Error('El puerto debe estar entre 0 y 65535.');const r=E.evaluate(root.querySelector('textarea').value.split(/\n/).filter(x=>x.trim()),inp[0].value,inp[1].value,root.querySelector('select').value,port);out.textContent=(r.ok?'PERMITIDO':'DENEGADO')+' · '+(r.i<0?'sin coincidencia':'línea '+(r.i+1))+' · '+r.line;out.className=r.ok?'good':'bad'}catch(e){out.textContent=e.message;out.className='warm'}}root.querySelector('button').onclick=run;run()
-}
-D.labs={wild,order,probe};
+D.labs={wild,order};
 })();
